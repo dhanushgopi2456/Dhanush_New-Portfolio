@@ -2,6 +2,7 @@ import React from 'react';
 import { Github, Linkedin, Mail, ArrowUpRight } from 'lucide-react';
 import { RESUME_DATA } from '../data/resumeData';
 import { smoothScrollTo } from './SmoothScroll';
+import { Magnetic } from './Magnetic';
 
 export const Footer: React.FC = () => {
   const navLinks = [
@@ -29,31 +30,37 @@ export const Footer: React.FC = () => {
               Full Stack &amp; GenAI Engineer. B.Tech CSE, Sri Vasavi Engineering College (SVEC), 2026 — 9.04 CGPA.
             </p>
             <div className="flex items-center gap-3 pt-1">
-              <a
-                href={RESUME_DATA.personal.github}
-                target="_blank"
-                rel="noreferrer"
-                aria-label="GitHub"
-                className="w-11 h-11 rounded-full border border-[var(--color-border)] flex items-center justify-center text-[var(--color-text)] hover:border-[var(--color-accent)] hover:text-[var(--color-accent)] hover:bg-[var(--color-accent-soft)] transition-colors"
-              >
-                <Github className="w-4 h-4" />
-              </a>
-              <a
-                href={RESUME_DATA.personal.linkedin}
-                target="_blank"
-                rel="noreferrer"
-                aria-label="LinkedIn"
-                className="w-11 h-11 rounded-full border border-[var(--color-border)] flex items-center justify-center text-[var(--color-text)] hover:border-[var(--color-accent)] hover:text-[var(--color-accent)] hover:bg-[var(--color-accent-soft)] transition-colors"
-              >
-                <Linkedin className="w-4 h-4" />
-              </a>
-              <a
-                href={`mailto:${RESUME_DATA.personal.email}`}
-                aria-label="Email"
-                className="w-11 h-11 rounded-full border border-[var(--color-border)] flex items-center justify-center text-[var(--color-text)] hover:border-[var(--color-accent)] hover:text-[var(--color-accent)] hover:bg-[var(--color-accent-soft)] transition-colors"
-              >
-                <Mail className="w-4 h-4" />
-              </a>
+              <Magnetic maxOffset={5}>
+                <a
+                  href={RESUME_DATA.personal.github}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label="GitHub"
+                  className="w-11 h-11 rounded-full border border-[var(--color-border)] flex items-center justify-center text-[var(--color-text)] hover:border-[var(--color-accent)] hover:text-[var(--color-accent)] hover:bg-[var(--color-accent-soft)] transition-colors"
+                >
+                  <Github className="w-4 h-4" />
+                </a>
+              </Magnetic>
+              <Magnetic maxOffset={5}>
+                <a
+                  href={RESUME_DATA.personal.linkedin}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label="LinkedIn"
+                  className="w-11 h-11 rounded-full border border-[var(--color-border)] flex items-center justify-center text-[var(--color-text)] hover:border-[var(--color-accent)] hover:text-[var(--color-accent)] hover:bg-[var(--color-accent-soft)] transition-colors"
+                >
+                  <Linkedin className="w-4 h-4" />
+                </a>
+              </Magnetic>
+              <Magnetic maxOffset={5}>
+                <a
+                  href={`mailto:${RESUME_DATA.personal.email}`}
+                  aria-label="Email"
+                  className="w-11 h-11 rounded-full border border-[var(--color-border)] flex items-center justify-center text-[var(--color-text)] hover:border-[var(--color-accent)] hover:text-[var(--color-accent)] hover:bg-[var(--color-accent-soft)] transition-colors"
+                >
+                  <Mail className="w-4 h-4" />
+                </a>
+              </Magnetic>
             </div>
           </div>
 

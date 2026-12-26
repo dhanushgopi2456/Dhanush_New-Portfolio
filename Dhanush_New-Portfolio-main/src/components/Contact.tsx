@@ -1,43 +1,12 @@
-import React, { useEffect, useRef } from 'react';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import React from 'react';
 import { ArrowUpRight, Mail, Linkedin } from 'lucide-react';
 import { RESUME_DATA } from '../data/resumeData';
-
-gsap.registerPlugin(ScrollTrigger);
-
-const HEADLINE = "let's talk.";
+import { MaskedHeading } from './MaskedHeading';
 
 export const Contact: React.FC = () => {
-  const sectionRef = useRef<HTMLElement>(null);
-
-  useEffect(() => {
-    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (prefersReduced || !sectionRef.current) return;
-
-    const ctx = gsap.context(() => {
-      gsap.from('.contact-char', {
-        yPercent: 105,
-        opacity: 0,
-        duration: 0.72,
-        stagger: 0.045,
-        ease: 'power3.out',
-        clearProps: 'transform,opacity',
-        scrollTrigger: {
-          trigger: sectionRef.current,
-          start: 'top 76%',
-          once: true
-        }
-      });
-    }, sectionRef);
-
-    return () => ctx.revert();
-  }, []);
-
   return (
     <section
       id="contact-section"
-      ref={sectionRef}
       className="py-28 sm:py-40 bg-[var(--color-bg)] border-t border-[var(--color-border)]"
     >
       <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-10 text-center">
@@ -45,21 +14,12 @@ export const Contact: React.FC = () => {
           have a project or role in mind?
         </p>
 
-        <h2
-          aria-label="let's talk."
-          className="display-tighter font-semibold text-[clamp(3.8rem,15vw,13rem)] text-[var(--color-text)] overflow-hidden py-2"
+        <MaskedHeading
+          ariaLabel="let's talk."
+          className="display-tighter font-semibold text-[clamp(3.8rem,15vw,13rem)] text-[var(--color-text)] py-2"
         >
-          {HEADLINE.split('').map((ch, idx) => (
-            <span
-              key={idx}
-              className={`contact-char inline-block ${
-                ch === '.' ? 'text-[var(--color-accent)]' : ''
-              }`}
-            >
-              {ch === ' ' ? '\u00A0' : ch}
-            </span>
-          ))}
-        </h2>
+          let&apos;s talk<span className="text-[var(--color-accent)]">.</span>
+        </MaskedHeading>
 
         <div className="mt-8 sm:mt-10">
           <a

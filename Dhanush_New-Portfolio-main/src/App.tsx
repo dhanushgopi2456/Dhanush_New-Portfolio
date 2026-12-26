@@ -3,6 +3,7 @@ import { ThemeProvider } from './components/ThemeContext';
 import { SmoothScroll, smoothScrollTo } from './components/SmoothScroll';
 import { Preloader } from './components/Preloader';
 import { Navbar } from './components/Navbar';
+import { ScrollProgressBar } from './components/ScrollProgressBar';
 import { GradualBlur } from './components/GradualBlur';
 import { Hero } from './components/Hero';
 import { About } from './components/About';
@@ -71,6 +72,7 @@ function PortfolioShell() {
       {showPreloader && <Preloader onComplete={handlePreloaderDone} />}
 
       <div className="min-h-screen bg-[var(--color-bg)] text-[var(--color-text)]">
+        <ScrollProgressBar />
         <Navbar
           isTerminalMode={isTerminalMode}
           setIsTerminalMode={setIsTerminalMode}

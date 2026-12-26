@@ -4,6 +4,7 @@ import { ArrowUpRight, Sun, Moon, Menu, X, FileText, Terminal, Sparkles } from '
 import { PORTFOLIO_PHOTOS } from '../data/photos';
 import { useTheme } from './ThemeContext';
 import { smoothScrollTo } from './SmoothScroll';
+import { Magnetic } from './Magnetic';
 
 interface NavbarProps {
   isTerminalMode: boolean;
@@ -110,16 +111,18 @@ export const Navbar: React.FC<NavbarProps> = ({
           </animated.button>
 
           {/* LET'S TALK magnetic arrow pill */}
-          <animated.button
-            style={talkSpring}
-            onMouseEnter={() => setTalkHover(true)}
-            onMouseLeave={() => setTalkHover(false)}
-            onClick={() => handleNavigate('#contact-section')}
-            className="hidden sm:inline-flex items-center gap-2 px-5 h-10 rounded-full btn-pill-primary text-[11px] font-semibold tracking-[0.2em] uppercase cursor-pointer whitespace-nowrap"
-          >
-            <span>LET&apos;S TALK</span>
-            <ArrowUpRight className="w-3.5 h-3.5" />
-          </animated.button>
+          <Magnetic maxOffset={6} className="hidden sm:inline-flex">
+            <animated.button
+              style={talkSpring}
+              onMouseEnter={() => setTalkHover(true)}
+              onMouseLeave={() => setTalkHover(false)}
+              onClick={() => handleNavigate('#contact-section')}
+              className="inline-flex items-center gap-2 px-5 h-10 rounded-full btn-pill-primary text-[11px] font-semibold tracking-[0.2em] uppercase cursor-pointer whitespace-nowrap"
+            >
+              <span>LET&apos;S TALK</span>
+              <ArrowUpRight className="w-3.5 h-3.5" />
+            </animated.button>
+          </Magnetic>
 
           {/* MENU trigger pill */}
           <button

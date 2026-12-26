@@ -2,6 +2,7 @@ import React from 'react';
 import { motion } from 'motion/react';
 import { ArrowUpRight, ArrowDown } from 'lucide-react';
 import { smoothScrollTo } from './SmoothScroll';
+import { Magnetic } from './Magnetic';
 
 interface HeroProps {
   onOpenPdfModal: () => void;
@@ -94,16 +95,18 @@ export const Hero: React.FC<HeroProps> = ({ onOpenPdfModal, onExploreClick }) =>
             transition={{ duration: 0.6, delay: 0.58, ease: [0.22, 1, 0.36, 1] }}
             className="mt-9 flex flex-wrap items-center gap-5"
           >
-            <button
-              onClick={() => {
-                onExploreClick();
-                smoothScrollTo('#projects-section');
-              }}
-              className="btn-pill-primary inline-flex items-center gap-2.5 px-6 sm:px-7 py-3.5 rounded-full text-sm font-medium cursor-pointer"
-            >
-              <span>View My Work</span>
-              <ArrowUpRight className="w-4 h-4" />
-            </button>
+            <Magnetic maxOffset={6}>
+              <button
+                onClick={() => {
+                  onExploreClick();
+                  smoothScrollTo('#projects-section');
+                }}
+                className="btn-pill-primary inline-flex items-center gap-2.5 px-6 sm:px-7 py-3.5 rounded-full text-sm font-medium cursor-pointer"
+              >
+                <span>View My Work</span>
+                <ArrowUpRight className="w-4 h-4" />
+              </button>
+            </Magnetic>
 
             <button
               onClick={onOpenPdfModal}

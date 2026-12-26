@@ -1,6 +1,7 @@
 import React from 'react';
 import { motion } from 'motion/react';
 import { RESUME_DATA } from '../data/resumeData';
+import { MaskedHeading } from './MaskedHeading';
 
 export const InteractiveSkills: React.FC = () => {
   return (
@@ -12,26 +13,26 @@ export const InteractiveSkills: React.FC = () => {
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12 sm:mb-16">
           <div>
             <p className="eyebrow-meta mb-3">CAPABILITIES &amp; STACK</p>
-            <h2 className="display-tight font-semibold text-[clamp(2.2rem,5vw,4.5rem)] text-[var(--color-text)]">
+            <MaskedHeading className="display-tight font-semibold text-[clamp(2.2rem,5vw,4.5rem)] text-[var(--color-text)]">
               Skills
-            </h2>
+            </MaskedHeading>
           </div>
           <p className="text-sm text-[var(--color-text-muted)] max-w-sm">
             Engineering, UI design, and applied GenAI technologies used day to day.
           </p>
         </div>
 
-        {/* Clean horizontal typographic rows matching grid lines */}
+        {/* Clean horizontal typographic rows with tight 0.06s stagger */}
         <div className="pj-list">
           {RESUME_DATA.skillGroups.map((group, idx) => (
             <motion.div
               key={group.id}
-              initial={{ opacity: 0, y: 18 }}
+              initial={{ opacity: 0, y: 16 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.2 }}
               transition={{
                 duration: 0.45,
-                delay: idx * 0.05,
+                delay: idx * 0.06,
                 ease: [0.22, 1, 0.36, 1]
               }}
               className="pj-row py-7 sm:py-9 grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-8 items-start"

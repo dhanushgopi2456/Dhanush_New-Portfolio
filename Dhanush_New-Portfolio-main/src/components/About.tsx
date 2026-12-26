@@ -1,12 +1,9 @@
 import React, { useRef } from 'react';
 import { motion, useScroll, useTransform } from 'motion/react';
-import { useTrail, animated } from '@react-spring/web';
-import { useInView } from 'react-intersection-observer';
 import { GraduationCap, ExternalLink } from 'lucide-react';
 import { RESUME_DATA } from '../data/resumeData';
 import { PORTFOLIO_PHOTOS } from '../data/photos';
-
-const HEADING_WORDS = ['Building', 'Real', 'Digital', 'Systems'];
+import { MaskedHeading } from './MaskedHeading';
 
 const SERVICES = [
   {
@@ -41,18 +38,6 @@ export const About: React.FC = () => {
     offset: ['start end', 'end start']
   });
   const pathLength = useTransform(scrollYProgress, [0.05, 0.75], [0, 1]);
-
-  // React Spring Trail reveal for section heading
-  const { ref: headingRef, inView: headingInView } = useInView({
-    triggerOnce: true,
-    threshold: 0.25
-  });
-
-  const trail = useTrail(HEADING_WORDS.length, {
-    opacity: headingInView ? 1 : 0,
-    transform: headingInView ? 'translateY(0px)' : 'translateY(28px)',
-    config: { tension: 240, friction: 26 }
-  });
 
   return (
     <section
@@ -89,37 +74,37 @@ export const About: React.FC = () => {
       </div>
 
       <div className="relative z-10 max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-10">
-        {/* Eyebrow + Trail Spring Heading */}
-        <div ref={headingRef} className="mb-14 sm:mb-20 max-w-4xl">
+        {/* Eyebrow + Masked Line Reveal Heading */}
+        <div className="mb-14 sm:mb-20 max-w-4xl">
           <p className="eyebrow-meta mb-4">ABOUT ME</p>
-          <h2 className="display-tight font-semibold text-[clamp(2.4rem,6vw,5.25rem)] text-[var(--color-text)] flex flex-wrap gap-x-[0.26em] gap-y-1">
-            {trail.map((style, i) => (
-              <animated.span key={HEADING_WORDS[i]} style={style} className="inline-block">
-                {HEADING_WORDS[i]}
-              </animated.span>
-            ))}
-          </h2>
+          <MaskedHeading className="display-tight font-semibold text-[clamp(2.4rem,6vw,5.25rem)] text-[var(--color-text)]">
+            Building Real Digital Systems
+          </MaskedHeading>
         </div>
 
         {/* Portrait left + concise intro & 2x2 grid right */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
-          <motion.div
-            initial={{ opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-            className="lg:col-span-5"
-          >
-            <div className="aspect-[3/4] w-full max-w-md rounded-3xl overflow-hidden border border-[var(--color-border)] bg-[var(--color-bg-alt)]">
-              <img
+          <div className="lg:col-span-5">
+            <motion.div
+              initial={{ clipPath: 'inset(10% 0% 0% 0% round 24px)', opacity: 0.85 }}
+              whileInView={{ clipPath: 'inset(0% 0% 0% 0% round 24px)', opacity: 1 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+              className="aspect-[3/4] w-full max-w-md rounded-3xl overflow-hidden border border-[var(--color-border)] bg-[var(--color-bg-alt)]"
+            >
+              <motion.img
                 src={portrait.url}
                 onError={(e) => {
                   (e.currentTarget as HTMLImageElement).src = portrait.fallbackUrl;
                 }}
+                initial={{ scale: 1.06 }}
+                whileInView={{ scale: 1 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ duration: 0.95, ease: [0.22, 1, 0.36, 1] }}
                 alt="Dhanush Gopi Kavala portrait"
                 className="w-full h-full object-cover object-[center_14%]"
               />
-            </div>
+            </motion.div>
 
             {/* Quiet profile metadata */}
             <div className="mt-5 max-w-md flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--color-text-muted)]">
@@ -137,7 +122,7 @@ export const About: React.FC = () => {
                 <ExternalLink className="w-3.5 h-3.5" />
               </a>
             </div>
-          </motion.div>
+          </div>
 
           <div className="lg:col-span-7 space-y-10">
             <motion.div

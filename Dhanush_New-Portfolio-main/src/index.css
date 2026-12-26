@@ -174,7 +174,7 @@ html.lenis body {
   }
 }
 
-/* Editorial .pj-list / .pj-row divider aesthetic */
+/* Editorial .pj-list / .pj-row divider aesthetic (GPU-only zero-reflow hover) */
 .pj-list {
   border-top: 1.5px solid var(--color-border);
 }
@@ -182,28 +182,51 @@ html.lenis body {
 .pj-row {
   position: relative;
   border-bottom: 1.5px solid var(--color-border);
-  transition: padding-left 360ms cubic-bezier(0.22, 1, 0.36, 1), background-color 280ms ease-out;
 }
 
-.pj-row-hover:hover {
-  padding-left: 1.4vw;
+.pj-row-inner {
+  transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.pj-row-hover::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1.5px;
+  height: 1.5px;
+  background-color: var(--color-accent);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 380ms cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
 }
 
 .pj-row-hover .pj-title {
-  transition: color 280ms ease-out;
-}
-
-.pj-row-hover:hover .pj-title {
-  color: var(--color-accent);
+  transition: color 260ms ease-out;
 }
 
 .pj-row-hover .pj-arrow {
-  transition: transform 360ms cubic-bezier(0.22, 1, 0.36, 1), color 280ms ease-out;
+  transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1), color 260ms ease-out;
 }
 
-.pj-row-hover:hover .pj-arrow {
-  color: var(--color-accent);
-  transform: translate(6px, -6px);
+@media (hover: hover) and (pointer: fine) {
+  .pj-row-hover:hover .pj-row-inner {
+    transform: translate3d(12px, 0, 0);
+  }
+
+  .pj-row-hover:hover::after {
+    transform: scaleX(1);
+  }
+
+  .pj-row-hover:hover .pj-title {
+    color: var(--color-accent);
+  }
+
+  .pj-row-hover:hover .pj-arrow {
+    color: var(--color-accent);
+    transform: translate3d(4px, -4px, 0);
+  }
 }
 
 /* Theme-aware primary pill CTA */
@@ -266,7 +289,10 @@ html.lenis body {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
-  .pj-row-hover:hover {
-    padding-left: 0;
+  .pj-row-hover:hover .pj-row-inner {
+    transform: none;
+  }
+  .pj-row-hover:hover::after {
+    transform: scaleX(0);
   }
 }
