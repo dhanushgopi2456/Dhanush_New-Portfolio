@@ -60,7 +60,7 @@ export const TerminalView: React.FC<TerminalViewProps> = ({ onExitTerminal }) =>
             <p><span className="text-emerald-400 font-bold">cat resume.json</span> - View complete resume JSON</p>
             <p><span className="text-emerald-400 font-bold">skills</span> - Display skill matrix & proficiency ratings</p>
             <p><span className="text-emerald-400 font-bold">projects</span> - List featured engineering projects & repos</p>
-            <p><span className="text-emerald-400 font-bold">experience</span> - View internship details at Codec Tech</p>
+            <p><span className="text-emerald-400 font-bold">experience</span> - View Think41, Codec Technologies, and leadership roles</p>
             <p><span className="text-emerald-400 font-bold">education</span> - View CGPA (9.04) and coursework</p>
             <p><span className="text-emerald-400 font-bold">certs</span> - List verified certifications</p>
             <p><span className="text-emerald-400 font-bold">contact</span> - Show email, phone & social profiles</p>
@@ -80,16 +80,14 @@ export const TerminalView: React.FC<TerminalViewProps> = ({ onExitTerminal }) =>
 
       case 'skills':
         outputNode = (
-          <div className="space-y-2 text-xs font-mono">
-            <p className="text-cyan-400 font-bold">Technical Proficiency Matrix:</p>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-              {RESUME_DATA.skills.map((s, i) => (
-                <div key={i} className="flex justify-between items-center bg-slate-950/80 p-2.5 rounded-xl border border-slate-800">
-                  <span className="text-slate-200">{s.name}</span>
-                  <span className="text-emerald-400 font-bold font-mono">[{'#'.repeat(Math.floor(s.level / 10))}{'.'.repeat(10 - Math.floor(s.level / 10))}] {s.level}%</span>
-                </div>
-              ))}
-            </div>
+          <div className="space-y-3 text-xs font-mono">
+            <p className="text-sky-400 font-bold">Skills & Stack:</p>
+            {RESUME_DATA.skillGroups.map((group) => (
+              <div key={group.id} className="bg-slate-950/80 p-3 rounded-xl border border-slate-800 space-y-1">
+                <p className="text-slate-100 font-bold">{group.title}</p>
+                <p className="text-slate-400">{group.items.join(' · ')}</p>
+              </div>
+            ))}
           </div>
         );
         break;
@@ -110,13 +108,18 @@ export const TerminalView: React.FC<TerminalViewProps> = ({ onExitTerminal }) =>
 
       case 'experience':
         outputNode = (
-          <div className="space-y-2 text-xs font-mono">
-            <p className="text-purple-400 font-bold">Codec Technologies Pvt. Ltd. (Jan 2026 - Mar 2026)</p>
-            <p className="text-slate-300">MERN Stack Developer (Remote)</p>
-            <ul className="list-disc pl-4 text-slate-400 space-y-1">
-              <li>Engineered scalable MERN web apps with Tailwind CSS</li>
-              <li>Designed secure RESTful APIs with JWT Auth under Agile</li>
-            </ul>
+          <div className="space-y-3 text-xs font-mono">
+            {RESUME_DATA.experience.map((exp, idx) => (
+              <div key={idx} className="bg-slate-950/80 p-3.5 rounded-xl border border-slate-800 space-y-1">
+                <p className="text-sky-400 font-bold">{exp.company} — {exp.role}</p>
+                <p className="text-slate-500">{exp.period} · {exp.location}</p>
+                <ul className="list-disc pl-4 text-slate-300 space-y-1 pt-1">
+                  {exp.bullets.map((b, bIdx) => (
+                    <li key={bIdx}>{b}</li>
+                  ))}
+                </ul>
+              </div>
+            ))}
           </div>
         );
         break;

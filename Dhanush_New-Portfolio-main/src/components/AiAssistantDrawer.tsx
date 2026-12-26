@@ -18,7 +18,7 @@ export const AiAssistantDrawer: React.FC<AiAssistantDrawerProps> = ({ isOpen, on
   const [messages, setMessages] = useState<Message[]>([
     {
       sender: 'ai',
-      text: "Hello! I am Dhanush's AI Assistant. Ask me anything about his CGPA (9.04), MERN Stack internship at Codec Tech, YOLOv9 research paper, or technical projects!"
+      text: "Ask me about Dhanush's Think41 bootcamp internship, Codec Technologies experience, tech stack, projects (Veda AI Grader, Team Task Manager, FreshMart, HOS Route Planner), or education."
     }
   ]);
   const [inputQuery, setInputQuery] = useState('');
@@ -27,10 +27,10 @@ export const AiAssistantDrawer: React.FC<AiAssistantDrawerProps> = ({ isOpen, on
   if (!isOpen) return null;
 
   const quickPrompts = [
-    "Tell me about Dhanush's CGPA & College",
-    "Explain his MERN Stack experience",
-    "What is his YOLOv9 research paper about?",
-    "List all 6 industry certifications"
+    "Tell me about Think41 internship",
+    "What is his tech stack?",
+    "Summarize his featured projects",
+    "List his 6 certifications"
   ];
 
   const handleSend = (textToSend?: string) => {
@@ -47,10 +47,14 @@ export const AiAssistantDrawer: React.FC<AiAssistantDrawerProps> = ({ isOpen, on
       let reply = "";
       const q = query.toLowerCase();
 
-      if (q.includes('cgpa') || q.includes('college') || q.includes('education') || q.includes('marks')) {
-        reply = `Dhanush graduated with a B.Tech in Computer Science & Engineering from Sri Vasavi Engineering College (Tadepalligudem) with a top academic CGPA of 9.04/10 (82.88%). He also scored 96% in Intermediate and 99% in Matriculation.`;
+      if (q.includes('think41') || q.includes('bootcamp') || q.includes('rag') || q.includes('agent')) {
+        reply = `At Think41 in Bengaluru (Nov 2026 – Dec 2026, On-site), Dhanush worked as a Full Stack Engineer (Bootcamp Internship). He built AI-powered full-stack web apps with modular React.js frontends and Python REST APIs, implemented RAG pipelines and autonomous AI Agents in Python, and enforced strict REST API schema contracts, low-latency streaming, and daily on-site code reviews.`;
+      } else if (q.includes('skill') || q.includes('stack') || q.includes('tech')) {
+        reply = RESUME_DATA.skillGroups.map((g) => `${g.title}: ${g.items.join(', ')}`).join('\n');
+      } else if (q.includes('cgpa') || q.includes('college') || q.includes('education') || q.includes('marks')) {
+        reply = `Dhanush graduated with a B.Tech in Computer Science & Engineering from Sri Vasavi Engineering College (Tadepalligudem) with a CGPA of 9.04/10 (82.88%). He also scored 96% in Intermediate and 99% in Secondary Education.`;
       } else if (q.includes('mern') || q.includes('codec') || q.includes('experience') || q.includes('work')) {
-        reply = `Dhanush worked as a MERN Stack Developer intern at Codec Technologies Pvt. Ltd. (Jan-Mar 2026). He engineered scalable web apps using React.js, Express, Node.js, MongoDB, and Tailwind CSS with secure JWT Authentication.`;
+        reply = `1. Think41 — Full Stack Engineer (Bootcamp Internship), Bengaluru On-site (Nov 2026 – Dec 2026): Full-stack React + Python APIs, RAG pipelines, AI Agents, schema contracts.\n2. Codec Technologies Pvt. Ltd. — MERN Stack Developer, Remote (Jan 2026 – Mar 2026): React, Node.js, Express.js, MongoDB, JWT Auth.\n3. Sri Vasavi Engineering College — Class Representative & Operations Coordinator (Jan 2023 – Jan 2026).`;
       } else if (q.includes('yolo') || q.includes('paper') || q.includes('research') || q.includes('ai') || q.includes('vision')) {
         reply = `Dhanush published a research paper titled "Object Detection using YOLOv9" at the International Conference on Artificial Intelligence and Data Science (AIDE-2024). He built a full computer vision pipeline with PyTorch & OpenCV, deployed as a high-performance Flask web application.`;
       } else if (q.includes('cert') || q.includes('servicenow') || q.includes('azure') || q.includes('oracle') || q.includes('salesforce')) {

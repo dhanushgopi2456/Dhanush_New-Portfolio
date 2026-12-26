@@ -44,38 +44,15 @@ ACADEMIC HIGHLIGHTS
 
 TECHNICAL SKILLS
 ----------------
-• Languages: Core Java, Python, C++, JavaScript (ES6+)
-  CS Core: Data Structures, Algorithms, OOP, DBMS, Computer Networks, OS
-• Frontend: React.js, Tailwind CSS, HTML5, CSS3, Vite
-• Backend: Node.js, Express.js, REST APIs, JWT Authentication, Spring Boot (Basics), Flask
-• Databases: MongoDB, Mongoose ORM, MySQL
-• AI & Computer Vision: YOLOv9 Object Detection, PyTorch, OpenCV, NumPy
-• Tools & Platforms: Git, GitHub, Postman, Vercel
+${RESUME_DATA.skillGroups.map((g) => `• ${g.title}: ${g.items.join(', ')}`).join('\n')}
 
-INTERNSHIP EXPERIENCE
----------------------
-Codec Technologies Pvt. Ltd. | MERN Stack Developer | Remote
-Jan 2026 - Mar 2026
-• Engineered and deployed scalable MERN web applications with Tailwind CSS.
-• Designed secure RESTful APIs with JWT Authentication under Agile methodologies.
-• Developed custom Express middleware for request token validation and payload sanitization.
+EXPERIENCE
+----------
+${RESUME_DATA.experience.map((e) => `${e.company} | ${e.role} | ${e.location}\n${e.period}\n${e.bullets.map((b) => `• ${b}`).join('\n')}`).join('\n\n')}
 
 KEY PROJECTS
 ------------
-1. FreshMart Full-Stack Grocery Web App (MERN & Admin Dashboard)
-   Tech: React, Node.js, Express.js, MongoDB, JWT Auth, Tailwind CSS
-   - Full-stack e-commerce web app with JWT authentication & admin control panel.
-   - Designed modular RESTful APIs for user, product, and shopping cart management.
-
-2. Team Task Manager (Collaborative Board with Role-Based Access Control)
-   Tech: React.js, Node.js, Express.js, MongoDB, Mongoose, JWT
-   - Architected collaborative task manager with Role-Based Access Controls (RBAC).
-   - Responsive UI with real-time state updates and custom Mongoose schemas.
-
-3. Object Detection using YOLO-v9 (AI Vision Pipeline & Flask Web Inference)
-   Tech: Python, PyTorch, OpenCV, NumPy, Flask, YOLOv9
-   - End-to-end computer vision pipeline using YOLOv9 with PyTorch and OpenCV.
-   - Deployed trained deep learning model as Flask web app for media inference.
+${RESUME_DATA.projects.map((p, i) => `${i + 1}. ${p.title} (${p.date})\n   Tech: ${p.techStack.join(', ')}\n   Live: ${p.demoUrl || 'N/A'} | GitHub: ${p.repoUrl}\n${p.bulletPoints.map((b) => `   - ${b}`).join('\n')}`).join('\n\n')}
 
 RESEARCH PAPER & LEADERSHIP
 ---------------------------
@@ -269,38 +246,39 @@ VERIFIED CERTIFICATIONS
 
           {/* Technical Skills */}
           <div>
-            <h2 className="text-xs font-mono font-bold uppercase tracking-wider text-cyan-400 mb-2 border-b border-slate-800/80 pb-1">
+            <h2 className="text-xs font-mono font-bold uppercase tracking-wider text-sky-400 mb-2 border-b border-slate-800/80 pb-1">
               TECHNICAL SKILLS
             </h2>
             <ul className="text-xs text-slate-300 space-y-1 list-disc pl-4">
-              <li><strong className="text-white">Programming Languages:</strong> Core Java, Python, C++, JavaScript (ES6+)</li>
-              <li><strong className="text-white">CS Fundamentals:</strong> Data Structures & Algorithms, Object Oriented Programming (OOP), DBMS</li>
-              <li><strong className="text-white">Frontend:</strong> HTML5, CSS3, Tailwind CSS, JavaScript, React.js, Vite</li>
-              <li><strong className="text-white">Backend:</strong> Node.js, Express.js, REST APIs, JWT Authentication, Spring Boot (Basics), Flask</li>
-              <li><strong className="text-white">Databases:</strong> MongoDB, Mongoose, MySQL</li>
-              <li><strong className="text-white">AI / ML:</strong> YOLOv9 Object Detection, PyTorch, OpenCV, NumPy</li>
-              <li><strong className="text-white">Tools:</strong> Git, GitHub, Postman, CI/CD, Vercel</li>
+              {RESUME_DATA.skillGroups.map((group) => (
+                <li key={group.id}>
+                  <strong className="text-white">{group.title}:</strong> {group.items.join(', ')}
+                </li>
+              ))}
             </ul>
           </div>
 
-          {/* Internship Experience */}
+          {/* Experience */}
           <div>
-            <h2 className="text-xs font-mono font-bold uppercase tracking-wider text-cyan-400 mb-2 border-b border-slate-800/80 pb-1">
-              INTERNSHIP EXPERIENCE
+            <h2 className="text-xs font-mono font-bold uppercase tracking-wider text-sky-400 mb-2 border-b border-slate-800/80 pb-1">
+              EXPERIENCE
             </h2>
-            {RESUME_DATA.experience.map((exp, idx) => (
-              <div key={idx} className="space-y-1">
-                <div className="flex justify-between font-bold text-xs">
-                  <span className="text-white">{exp.company} - {exp.role}</span>
-                  <span className="font-mono text-slate-400">{exp.period}</span>
+            <div className="space-y-3">
+              {RESUME_DATA.experience.map((exp, idx) => (
+                <div key={idx} className="space-y-1">
+                  <div className="flex justify-between font-bold text-xs gap-2">
+                    <span className="text-white">{exp.company} — {exp.role}</span>
+                    <span className="font-mono text-slate-400 shrink-0">{exp.period}</span>
+                  </div>
+                  <p className="text-[11px] font-mono text-slate-500">{exp.location}</p>
+                  <ul className="list-disc pl-4 text-xs text-slate-300 space-y-1">
+                    {exp.bullets.map((b, bIdx) => (
+                      <li key={bIdx}>{b}</li>
+                    ))}
+                  </ul>
                 </div>
-                <ul className="list-disc pl-4 text-xs text-slate-300 space-y-1">
-                  {exp.bullets.map((b, bIdx) => (
-                    <li key={bIdx}>{b}</li>
-                  ))}
-                </ul>
-              </div>
-            ))}
+              ))}
+            </div>
           </div>
 
           {/* Projects */}

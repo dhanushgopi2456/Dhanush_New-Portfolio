@@ -76,16 +76,16 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
     {
       id: 'nav-hero',
       category: 'Navigation',
-      title: 'Hero / Introduction',
-      subtitle: 'Jump to top introduction & 3D wireframe scene',
-      icon: <Sparkles className="w-4 h-4 text-cyan-400" />,
+      title: 'Overview',
+      subtitle: 'Jump to the top introduction',
+      icon: <Sparkles className="w-4 h-4 text-sky-400" />,
       action: () => { onNavigateSection('hero'); onClose(); }
     },
     {
       id: 'nav-about',
       category: 'Navigation',
-      title: 'About & 3D Bento Grid',
-      subtitle: 'Jump to academic credentials, GitHub activity & metrics',
+      title: 'About & Education',
+      subtitle: 'Summary, degrees, and GitHub link',
       icon: <Compass className="w-4 h-4 text-indigo-400" />,
       action: () => { onNavigateSection('about'); onClose(); }
     },
@@ -93,30 +93,30 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
       id: 'nav-coding',
       category: 'Navigation',
       title: 'Coding Profiles',
-      subtitle: 'LeetCode, GeeksforGeeks, Code360 & Codolio 900+ solved',
+      subtitle: 'LeetCode, GeeksforGeeks, Code360 & Codolio (900+ solved)',
       icon: <Code2 className="w-4 h-4 text-amber-400" />,
       action: () => { onNavigateSection('coding-profiles'); onClose(); }
     },
     {
       id: 'nav-skills',
       category: 'Navigation',
-      title: 'Kinetic 3D Skill Sphere',
-      subtitle: 'Interactive 3D tag sphere & infinite marquee stack',
-      icon: <Zap className="w-4 h-4 text-purple-400" />,
+      title: 'Skills & Stack',
+      subtitle: 'Frontend & UI, Backend, AI/GenAI, Databases & Languages',
+      icon: <Zap className="w-4 h-4 text-sky-400" />,
       action: () => { onNavigateSection('skills'); onClose(); }
     },
     {
       id: 'nav-experience',
       category: 'Navigation',
-      title: 'Work Experience',
-      subtitle: 'Codec Technologies MERN Stack Developer timeline',
-      icon: <Terminal className="w-4 h-4 text-blue-400" />,
+      title: 'Experience',
+      subtitle: 'Think41, Codec Technologies, Class Representative',
+      icon: <Terminal className="w-4 h-4 text-sky-400" />,
       action: () => { onNavigateSection('experience'); onClose(); }
     },
     {
       id: 'nav-projects',
       category: 'Navigation',
-      title: 'Projects Showcase (3D Flip)',
+      title: 'Selected Projects',
       subtitle: 'Veda AI Grader, Team Task Manager, FreshMart, HOS Route, YOLOv9',
       icon: <Layers className="w-4 h-4 text-emerald-400" />,
       action: () => { onNavigateSection('projects'); onClose(); }
@@ -124,9 +124,9 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
     {
       id: 'nav-certs',
       category: 'Navigation',
-      title: 'Certifications Vault',
-      subtitle: 'Oracle, Azure AI, ServiceNow, Salesforce, NPTEL holographic cards',
-      icon: <Cpu className="w-4 h-4 text-pink-400" />,
+      title: 'Certifications',
+      subtitle: 'Salesforce, ServiceNow, Oracle, NPTEL, Microsoft',
+      icon: <Cpu className="w-4 h-4 text-indigo-400" />,
       action: () => { onNavigateSection('certifications'); onClose(); }
     },
     {
