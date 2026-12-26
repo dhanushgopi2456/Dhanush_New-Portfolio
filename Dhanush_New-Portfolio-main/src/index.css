@@ -129,9 +129,8 @@ html.lenis body {
   background: linear-gradient(
     90deg,
     var(--color-scrim-start) 0%,
-    var(--color-scrim-mid) 44%,
-    var(--color-scrim-end) 80%,
-    transparent 100%
+    var(--color-scrim-mid) 36%,
+    transparent 68%
   );
 }
 

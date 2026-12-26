@@ -1,6 +1,6 @@
-import React, { useRef, useState } from 'react';
+import React from 'react';
 import { motion } from 'motion/react';
-import { ArrowUpRight, ArrowDown, Play, Pause } from 'lucide-react';
+import { ArrowUpRight, ArrowDown } from 'lucide-react';
 import { smoothScrollTo } from './SmoothScroll';
 
 interface HeroProps {
@@ -9,52 +9,35 @@ interface HeroProps {
 }
 
 export const Hero: React.FC<HeroProps> = ({ onOpenPdfModal, onExploreClick }) => {
-  const videoRef = useRef<HTMLVideoElement>(null);
-  const [isPlaying, setIsPlaying] = useState(false);
-
-  const handleToggleVideo = () => {
-    const video = videoRef.current;
-    if (!video) return;
-
-    if (video.paused || video.muted) {
-      video.muted = false;
-      video
-        .play()
-        .then(() => setIsPlaying(true))
-        .catch(() => {
-          // Fallback to muted playback if browser blocks unmuted play
-          video.muted = true;
-          video.play().then(() => setIsPlaying(true)).catch(() => {});
-        });
-    } else {
-      video.pause();
-      setIsPlaying(false);
-    }
-  };
-
   return (
     <section
       id="hero-section"
       className="relative min-h-[100svh] w-full flex items-center overflow-hidden bg-[var(--color-bg)]"
     >
-      {/* Background Video */}
-      <video
-        ref={videoRef}
-        src="/background-video.mp4"
-        poster="/dhanush_suit.jpg"
-        loop
-        muted
-        playsInline
-        preload="auto"
-        onPlay={() => setIsPlaying(true)}
-        onPause={() => setIsPlaying(false)}
-        className="absolute inset-0 w-full h-full object-cover object-center opacity-55 dark:opacity-55"
-        aria-hidden="true"
-      />
+      {/* Background Portrait Image — framed cleanly on the right on desktop */}
+      <div className="absolute inset-0 pointer-events-none select-none overflow-hidden">
+        <motion.img
+          src="/dhanush_suit.jpg"
+          alt=""
+          aria-hidden="true"
+          initial={{ scale: 1.04, opacity: 0 }}
+          animate={{ scale: 1, opacity: 0.78 }}
+          transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
+          className="absolute inset-y-0 right-0 w-full lg:w-[68%] h-full object-cover object-[center_18%] will-change-transform"
+        />
+        {/* Left-edge blend mask so portrait dissolves smoothly into the canvas */}
+        <div
+          className="hidden lg:block absolute inset-y-0 left-0 w-[62%]"
+          style={{
+            background:
+              'linear-gradient(90deg, var(--color-bg) 0%, var(--color-bg) 42%, var(--color-scrim-start) 64%, transparent 100%)'
+          }}
+        />
+      </div>
 
-      {/* Subtle directional readability scrim adapting to dark/light mode */}
+      {/* Directional readability scrim adapting to dark/light theme */}
       <div className="hero-scrim absolute inset-0 pointer-events-none" />
-      <div className="hero-scrim-bottom absolute bottom-0 inset-x-0 h-32 pointer-events-none" />
+      <div className="hero-scrim-bottom absolute bottom-0 inset-x-0 h-36 pointer-events-none" />
 
       {/* Left-aligned editorial typography */}
       <div className="relative z-10 max-w-[1440px] mx-auto w-full px-5 sm:px-8 lg:px-10 pt-28 pb-24">
@@ -132,23 +115,6 @@ export const Hero: React.FC<HeroProps> = ({ onOpenPdfModal, onExploreClick }) =>
           </motion.div>
         </div>
       </div>
-
-      {/* Bottom-right Play / Pause video pill */}
-      <motion.button
-        initial={{ opacity: 0, y: 16 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.55, delay: 0.65, ease: [0.22, 1, 0.36, 1] }}
-        onClick={handleToggleVideo}
-        aria-label={isPlaying ? 'Pause background intro video' : 'Play background intro video with audio'}
-        className="btn-pill-outline absolute bottom-7 right-5 sm:right-8 lg:right-10 z-20 inline-flex items-center gap-2.5 px-5 py-2.5 rounded-full text-[11px] font-semibold tracking-[0.22em] uppercase cursor-pointer"
-      >
-        {isPlaying ? (
-          <Pause className="w-3.5 h-3.5" />
-        ) : (
-          <Play className="w-3.5 h-3.5 fill-current" />
-        )}
-        <span>{isPlaying ? 'PAUSE VIDEO' : 'PLAY VIDEO'}</span>
-      </motion.button>
     </section>
   );
 };

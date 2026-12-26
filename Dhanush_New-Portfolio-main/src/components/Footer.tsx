@@ -99,11 +99,11 @@ export const Footer: React.FC = () => {
           </div>
         </div>
 
-        {/* Giant DHANUSH wordmark */}
+        {/* Giant DHANUSH wordmark — responsive sizing so it never clips */}
         <div className="pt-10 sm:pt-14 pb-6 overflow-hidden">
           <p
             aria-hidden="true"
-            className="text-[clamp(4.2rem,21vw,21rem)] font-bold leading-[0.82] tracking-[-0.07em] text-[var(--color-text)] select-none"
+            className="w-full whitespace-nowrap text-[clamp(2.8rem,14.5vw,14rem)] font-bold leading-[0.88] tracking-[-0.06em] text-[var(--color-text)] select-none"
           >
             DHANUSH<span className="text-[var(--color-accent)]">.</span>
           </p>
