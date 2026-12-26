@@ -1,179 +1,264 @@
-import React, { useState } from 'react';
-import { Menu, X, Terminal, FileText, Command, Sparkles } from 'lucide-react';
+import React, { useState, useEffect } from 'react';
+import { useSpring, animated } from '@react-spring/web';
+import { ArrowUpRight, Sun, Moon, Menu, X, FileText, Terminal, Sparkles } from 'lucide-react';
+import { PORTFOLIO_PHOTOS } from '../data/photos';
+import { useTheme } from './ThemeContext';
+import { smoothScrollTo } from './SmoothScroll';
 
 interface NavbarProps {
-  activeSection: string;
-  setActiveSection: (id: string) => void;
   isTerminalMode: boolean;
   setIsTerminalMode: (val: boolean) => void;
   onOpenPdfModal: () => void;
   onOpenAiDrawer: () => void;
-  onOpenCommandPalette: () => void;
 }
 
-const NAV_LINKS = [
-  { id: 'experience', label: 'Experience' },
-  { id: 'skills', label: 'Skills' },
-  { id: 'projects', label: 'Projects' },
-  { id: 'about', label: 'About' },
-  { id: 'certifications', label: 'Credentials' },
-  { id: 'contact', label: 'Contact' }
+const MENU_ITEMS = [
+  { id: '#hero-section', label: 'HOME', num: '01' },
+  { id: '#about', label: 'ABOUT', num: '02' },
+  { id: '#experience-section', label: 'EXPERIENCE', num: '03' },
+  { id: '#projects-section', label: 'PROJECTS', num: '04' },
+  { id: '#skills-section', label: 'SKILLS', num: '05' },
+  { id: '#contact-section', label: 'CONTACT', num: '06' }
 ];
 
 export const Navbar: React.FC<NavbarProps> = ({
-  activeSection,
-  setActiveSection,
   isTerminalMode,
   setIsTerminalMode,
   onOpenPdfModal,
-  onOpenAiDrawer,
-  onOpenCommandPalette
+  onOpenAiDrawer
 }) => {
-  const [mobileOpen, setMobileOpen] = useState(false);
+  const { theme, toggleTheme } = useTheme();
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [talkHover, setTalkHover] = useState(false);
+  const [themeHover, setThemeHover] = useState(false);
+  const avatar = PORTFOLIO_PHOTOS[0];
 
-  const handleNav = (id: string) => {
-    setMobileOpen(false);
-    setActiveSection(id);
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setMenuOpen(false);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, []);
+
+  const talkSpring = useSpring({
+    transform: talkHover ? 'translateY(-1px) scale(1.03)' : 'translateY(0px) scale(1)',
+    config: { tension: 320, friction: 20 }
+  });
+
+  const themeSpring = useSpring({
+    transform: themeHover ? 'translateY(-1px) scale(1.03)' : 'translateY(0px) scale(1)',
+    config: { tension: 320, friction: 20 }
+  });
+
+  const drawerSpring = useSpring({
+    opacity: menuOpen ? 1 : 0,
+    transform: menuOpen ? 'translateY(0px) scale(1)' : 'translateY(-10px) scale(0.97)',
+    config: { tension: 280, friction: 24 }
+  });
+
+  const handleNavigate = (selector: string) => {
+    setMenuOpen(false);
     if (isTerminalMode) setIsTerminalMode(false);
-    const el = document.getElementById(id);
-    if (el) el.scrollIntoView({ behavior: 'smooth' });
+    smoothScrollTo(selector);
   };
 
   return (
-    <header className="sticky top-0 z-40 border-b border-white/[0.08] bg-[#090a0f]/85 backdrop-blur-md">
-      <div className="max-w-5xl mx-auto px-5 sm:px-6 h-16 flex items-center justify-between gap-4">
-        {/* Wordmark */}
+    <header className="fixed top-0 inset-x-0 z-50 pointer-events-none">
+      <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-10 h-20 flex items-center justify-between gap-4">
+        {/* Left: Circular avatar + DHANUSH. wordmark */}
         <a
-          href="#hero"
+          href="#hero-section"
           onClick={(e) => {
             e.preventDefault();
-            handleNav('hero');
+            handleNavigate('#hero-section');
           }}
-          className="text-sm font-semibold tracking-tight text-slate-100 hover:text-white transition-colors whitespace-nowrap shrink-0"
+          className="pointer-events-auto inline-flex items-center gap-3 px-2 py-1.5 pr-4 rounded-full border border-[var(--color-border)] bg-[var(--color-nav-bg)] backdrop-blur-md hover:border-[var(--color-accent)] transition-colors"
         >
-          Dhanush Gopi Kavala
+          <span className="w-8 h-8 rounded-full overflow-hidden shrink-0 border border-[var(--color-border)] bg-[var(--color-bg-alt)]">
+            <img
+              src={avatar.url}
+              onError={(e) => {
+                (e.currentTarget as HTMLImageElement).src = avatar.fallbackUrl;
+              }}
+              alt="Dhanush Gopi Kavala"
+              className="w-full h-full object-cover object-[center_14%]"
+            />
+          </span>
+          <span className="text-sm font-bold tracking-[-0.03em] text-[var(--color-text)] whitespace-nowrap">
+            DHANUSH<span className="text-[var(--color-accent)]">.</span>
+          </span>
         </a>
 
-        {/* Desktop links */}
-        <nav aria-label="Primary" className="hidden md:flex items-center gap-1">
-          {NAV_LINKS.map((link) => {
-            const isActive = activeSection === link.id && !isTerminalMode;
-            return (
+        {/* Right: Pill controls */}
+        <div className="pointer-events-auto relative flex items-center gap-2 sm:gap-2.5">
+          {/* Theme toggle pill */}
+          <animated.button
+            style={themeSpring}
+            onMouseEnter={() => setThemeHover(true)}
+            onMouseLeave={() => setThemeHover(false)}
+            onClick={toggleTheme}
+            aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
+            className="btn-pill-outline inline-flex items-center gap-2 px-3.5 sm:px-4 h-10 rounded-full text-[11px] font-semibold tracking-[0.2em] uppercase cursor-pointer whitespace-nowrap"
+          >
+            {theme === 'dark' ? (
+              <Sun className="w-3.5 h-3.5" />
+            ) : (
+              <Moon className="w-3.5 h-3.5" />
+            )}
+            <span className="hidden sm:inline">{theme === 'dark' ? 'LIGHT' : 'DARK'}</span>
+          </animated.button>
+
+          {/* LET'S TALK magnetic arrow pill */}
+          <animated.button
+            style={talkSpring}
+            onMouseEnter={() => setTalkHover(true)}
+            onMouseLeave={() => setTalkHover(false)}
+            onClick={() => handleNavigate('#contact-section')}
+            className="hidden sm:inline-flex items-center gap-2 px-5 h-10 rounded-full btn-pill-primary text-[11px] font-semibold tracking-[0.2em] uppercase cursor-pointer whitespace-nowrap"
+          >
+            <span>LET&apos;S TALK</span>
+            <ArrowUpRight className="w-3.5 h-3.5" />
+          </animated.button>
+
+          {/* MENU trigger pill */}
+          <button
+            onClick={() => setMenuOpen((prev) => !prev)}
+            aria-expanded={menuOpen}
+            aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+            className="btn-pill-outline inline-flex items-center gap-2 px-4 h-10 rounded-full text-[11px] font-semibold tracking-[0.2em] uppercase cursor-pointer whitespace-nowrap"
+          >
+            <span>{menuOpen ? 'CLOSE' : 'MENU'}</span>
+            {menuOpen ? <X className="w-3.5 h-3.5" /> : <Menu className="w-3.5 h-3.5" />}
+          </button>
+
+          {/* Desktop floating spring-animated card drawer */}
+          {menuOpen && (
+            <>
               <button
-                key={link.id}
-                onClick={() => handleNav(link.id)}
-                className={`px-3 py-1.5 rounded-lg text-sm transition-colors cursor-pointer whitespace-nowrap ${
-                  isActive
-                    ? 'text-white bg-white/[0.06]'
-                    : 'text-slate-400 hover:text-slate-100'
-                }`}
+                aria-label="Close menu backdrop"
+                onClick={() => setMenuOpen(false)}
+                className="fixed inset-0 z-40 bg-black/25 sm:bg-transparent cursor-default"
+              />
+
+              {/* Desktop Card */}
+              <animated.nav
+                style={drawerSpring}
+                aria-label="Main navigation"
+                className="hidden sm:block absolute top-14 right-0 z-50 w-72 rounded-3xl border border-[var(--color-border)] bg-[var(--color-nav-surface)] backdrop-blur-xl p-5 shadow-2xl"
               >
-                {link.label}
-              </button>
-            );
-          })}
-        </nav>
+                <div className="space-y-1">
+                  {MENU_ITEMS.map((item) => (
+                    <button
+                      key={item.id}
+                      onClick={() => handleNavigate(item.id)}
+                      className="w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-left text-[var(--color-text)] hover:bg-[var(--color-accent-soft)] hover:text-[var(--color-accent)] transition-colors cursor-pointer group"
+                    >
+                      <span className="text-sm font-medium tracking-[0.14em]">
+                        {item.label}
+                      </span>
+                      <span className="text-[11px] font-mono text-[var(--color-text-subtle)] group-hover:text-[var(--color-accent)] tnum">
+                        {item.num}
+                      </span>
+                    </button>
+                  ))}
+                </div>
 
-        {/* Actions */}
-        <div className="hidden md:flex items-center gap-2 shrink-0">
-          <button
-            onClick={onOpenCommandPalette}
-            title="Open command palette (Ctrl+K)"
-            aria-label="Open command palette"
-            className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs text-slate-400 hover:text-slate-100 border border-white/[0.08] hover:border-white/[0.16] transition-colors cursor-pointer"
-          >
-            <Command className="w-3.5 h-3.5" />
-            <span className="font-mono">K</span>
-          </button>
-
-          <button
-            onClick={() => setIsTerminalMode(!isTerminalMode)}
-            title={isTerminalMode ? 'Exit terminal mode' : 'Open CLI terminal'}
-            aria-label="Toggle terminal mode"
-            className="p-2 rounded-lg text-slate-400 hover:text-slate-100 border border-white/[0.08] hover:border-white/[0.16] transition-colors cursor-pointer"
-          >
-            <Terminal className="w-4 h-4" />
-          </button>
-
-          <button
-            onClick={onOpenAiDrawer}
-            title="Ask resume assistant"
-            aria-label="Open resume assistant"
-            className="p-2 rounded-lg text-slate-400 hover:text-sky-300 border border-white/[0.08] hover:border-sky-400/30 transition-colors cursor-pointer"
-          >
-            <Sparkles className="w-4 h-4" />
-          </button>
-
-          <button
-            onClick={onOpenPdfModal}
-            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-slate-100 hover:bg-white text-slate-950 text-sm font-medium transition-colors cursor-pointer"
-          >
-            <FileText className="w-3.5 h-3.5" />
-            <span>Resume</span>
-          </button>
+                <div className="mt-4 pt-4 border-t border-[var(--color-border)] grid grid-cols-3 gap-2">
+                  <button
+                    onClick={() => {
+                      setMenuOpen(false);
+                      onOpenPdfModal();
+                    }}
+                    className="flex flex-col items-center gap-1 py-2 rounded-xl border border-[var(--color-border)] text-[10px] tracking-[0.12em] uppercase text-[var(--color-text-muted)] hover:text-[var(--color-accent)] hover:border-[var(--color-accent)] transition-colors cursor-pointer"
+                  >
+                    <FileText className="w-3.5 h-3.5" />
+                    <span>CV</span>
+                  </button>
+                  <button
+                    onClick={() => {
+                      setMenuOpen(false);
+                      onOpenAiDrawer();
+                    }}
+                    className="flex flex-col items-center gap-1 py-2 rounded-xl border border-[var(--color-border)] text-[10px] tracking-[0.12em] uppercase text-[var(--color-text-muted)] hover:text-[var(--color-accent)] hover:border-[var(--color-accent)] transition-colors cursor-pointer"
+                  >
+                    <Sparkles className="w-3.5 h-3.5" />
+                    <span>AI</span>
+                  </button>
+                  <button
+                    onClick={() => {
+                      setMenuOpen(false);
+                      setIsTerminalMode(!isTerminalMode);
+                    }}
+                    className="flex flex-col items-center gap-1 py-2 rounded-xl border border-[var(--color-border)] text-[10px] tracking-[0.12em] uppercase text-[var(--color-text-muted)] hover:text-[var(--color-accent)] hover:border-[var(--color-accent)] transition-colors cursor-pointer"
+                  >
+                    <Terminal className="w-3.5 h-3.5" />
+                    <span>CLI</span>
+                  </button>
+                </div>
+              </animated.nav>
+            </>
+          )}
         </div>
-
-        {/* Mobile menu trigger */}
-        <button
-          onClick={() => setMobileOpen((prev) => !prev)}
-          aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
-          aria-expanded={mobileOpen}
-          className="md:hidden p-2 rounded-lg text-slate-300 hover:text-white border border-white/[0.08] transition-colors cursor-pointer"
-        >
-          {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
-        </button>
       </div>
 
-      {/* Mobile drawer */}
-      {mobileOpen && (
-        <div className="md:hidden border-t border-white/[0.08] bg-[#0b0d14] px-5 py-4 space-y-1">
-          {NAV_LINKS.map((link) => (
-            <button
-              key={link.id}
-              onClick={() => handleNav(link.id)}
-              className={`block w-full text-left px-3 py-2.5 rounded-lg text-sm transition-colors cursor-pointer ${
-                activeSection === link.id && !isTerminalMode
-                  ? 'text-white bg-white/[0.06] font-medium'
-                  : 'text-slate-400 hover:text-white'
-              }`}
-            >
-              {link.label}
-            </button>
-          ))}
+      {/* Full-screen mobile navigation drawer */}
+      {menuOpen && (
+        <animated.nav
+          style={drawerSpring}
+          aria-label="Mobile navigation"
+          className="sm:hidden pointer-events-auto fixed inset-0 z-40 bg-[var(--color-bg)] flex flex-col justify-between px-6 pt-28 pb-10"
+        >
+          <div className="space-y-2">
+            {MENU_ITEMS.map((item) => (
+              <button
+                key={item.id}
+                onClick={() => handleNavigate(item.id)}
+                className="w-full flex items-baseline justify-between py-3.5 border-b border-[var(--color-border)] text-left text-[var(--color-text)] cursor-pointer"
+              >
+                <span className="text-3xl font-semibold tracking-[-0.04em]">
+                  {item.label}
+                </span>
+                <span className="text-xs font-mono text-[var(--color-text-subtle)] tnum">
+                  {item.num}
+                </span>
+              </button>
+            ))}
+          </div>
 
-          <div className="pt-3 mt-3 border-t border-white/[0.08] flex flex-wrap gap-2">
+          <div className="flex flex-wrap items-center gap-2.5">
             <button
               onClick={() => {
-                setMobileOpen(false);
+                setMenuOpen(false);
                 onOpenPdfModal();
               }}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-slate-100 text-slate-950 text-sm font-medium cursor-pointer"
+              className="btn-pill-primary inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs font-semibold tracking-[0.18em] uppercase cursor-pointer"
             >
-              <FileText className="w-4 h-4" />
-              <span>Resume</span>
+              <FileText className="w-3.5 h-3.5" />
+              <span>Download CV</span>
             </button>
             <button
               onClick={() => {
-                setMobileOpen(false);
+                setMenuOpen(false);
                 onOpenAiDrawer();
               }}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-white/[0.1] text-slate-200 text-sm cursor-pointer"
+              className="btn-pill-outline inline-flex items-center gap-2 px-4 py-2.5 rounded-full text-xs font-semibold tracking-[0.18em] uppercase cursor-pointer"
             >
-              <Sparkles className="w-4 h-4 text-sky-400" />
+              <Sparkles className="w-3.5 h-3.5" />
               <span>Ask AI</span>
             </button>
             <button
               onClick={() => {
-                setMobileOpen(false);
+                setMenuOpen(false);
                 setIsTerminalMode(!isTerminalMode);
               }}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-white/[0.1] text-slate-200 text-sm cursor-pointer"
+              className="btn-pill-outline inline-flex items-center gap-2 px-4 py-2.5 rounded-full text-xs font-semibold tracking-[0.18em] uppercase cursor-pointer"
             >
-              <Terminal className="w-4 h-4" />
+              <Terminal className="w-3.5 h-3.5" />
               <span>CLI</span>
             </button>
           </div>
-        </div>
+        </animated.nav>
       )}
     </header>
   );

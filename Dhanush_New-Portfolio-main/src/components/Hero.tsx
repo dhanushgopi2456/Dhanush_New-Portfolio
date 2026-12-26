@@ -1,160 +1,154 @@
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import { motion } from 'motion/react';
-import {
-  Github,
-  Linkedin,
-  Mail,
-  ArrowDownRight,
-  FileText,
-  Copy,
-  Check
-} from 'lucide-react';
-import { RESUME_DATA } from '../data/resumeData';
-import { PORTFOLIO_PHOTOS } from '../data/photos';
+import { ArrowUpRight, ArrowDown, Play, Pause } from 'lucide-react';
+import { smoothScrollTo } from './SmoothScroll';
 
 interface HeroProps {
   onOpenPdfModal: () => void;
-  onOpenAiDrawer: () => void;
   onExploreClick: () => void;
 }
 
-export const Hero: React.FC<HeroProps> = ({
-  onOpenPdfModal,
-  onExploreClick
-}) => {
-  const [copiedEmail, setCopiedEmail] = useState(false);
-  const portrait = PORTFOLIO_PHOTOS[0];
+export const Hero: React.FC<HeroProps> = ({ onOpenPdfModal, onExploreClick }) => {
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const [isPlaying, setIsPlaying] = useState(false);
 
-  const handleCopyEmail = () => {
-    navigator.clipboard.writeText(RESUME_DATA.personal.email);
-    setCopiedEmail(true);
-    setTimeout(() => setCopiedEmail(false), 2000);
+  const handleToggleVideo = () => {
+    const video = videoRef.current;
+    if (!video) return;
+
+    if (video.paused || video.muted) {
+      video.muted = false;
+      video
+        .play()
+        .then(() => setIsPlaying(true))
+        .catch(() => {
+          // Fallback to muted playback if browser blocks unmuted play
+          video.muted = true;
+          video.play().then(() => setIsPlaying(true)).catch(() => {});
+        });
+    } else {
+      video.pause();
+      setIsPlaying(false);
+    }
   };
 
   return (
     <section
-      id="hero"
-      className="relative pt-14 pb-20 sm:pt-20 sm:pb-24"
+      id="hero-section"
+      className="relative min-h-[100svh] w-full flex items-center overflow-hidden bg-[var(--color-bg)]"
     >
-      <div className="max-w-5xl mx-auto px-5 sm:px-6">
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-12 items-center">
-          {/* Left editorial column */}
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
+      {/* Background Video */}
+      <video
+        ref={videoRef}
+        src="/background-video.mp4"
+        poster="/dhanush_suit.jpg"
+        loop
+        muted
+        playsInline
+        preload="auto"
+        onPlay={() => setIsPlaying(true)}
+        onPause={() => setIsPlaying(false)}
+        className="absolute inset-0 w-full h-full object-cover object-center opacity-55 dark:opacity-55"
+        aria-hidden="true"
+      />
+
+      {/* Subtle directional readability scrim adapting to dark/light mode */}
+      <div className="hero-scrim absolute inset-0 pointer-events-none" />
+      <div className="hero-scrim-bottom absolute bottom-0 inset-x-0 h-32 pointer-events-none" />
+
+      {/* Left-aligned editorial typography */}
+      <div className="relative z-10 max-w-[1440px] mx-auto w-full px-5 sm:px-8 lg:px-10 pt-28 pb-24">
+        <div className="max-w-3xl">
+          <motion.p
+            initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
-            className="md:col-span-8 space-y-6 min-w-0"
+            transition={{ duration: 0.55, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
+            className="eyebrow-meta mb-5"
           >
-            <div className="space-y-4">
-              <p className="text-sm font-mono text-sky-400">
-                Full Stack & GenAI Engineer · Bengaluru / Andhra Pradesh, India
-              </p>
+            HELLO, I&apos;M DHANUSH
+          </motion.p>
 
-              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-semibold tracking-tight text-slate-50 leading-[1.08] break-words">
-                Dhanush Gopi Kavala
-              </h1>
+          <h1 className="display-tighter font-semibold text-[clamp(3.2rem,8.4vw,7.2rem)] uppercase text-[var(--color-text)] break-words">
+            <motion.span
+              initial={{ opacity: 0, y: 26 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.65, delay: 0.18, ease: [0.22, 1, 0.36, 1] }}
+              className="block"
+            >
+              FULL STACK
+            </motion.span>
+            <motion.span
+              initial={{ opacity: 0, y: 26 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.65, delay: 0.28, ease: [0.22, 1, 0.36, 1] }}
+              className="block"
+            >
+              &amp; GENAI
+            </motion.span>
+            <motion.span
+              initial={{ opacity: 0, y: 26 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.65, delay: 0.38, ease: [0.22, 1, 0.36, 1] }}
+              className="block font-normal text-[var(--color-text-muted)]"
+            >
+              ENGINEER
+            </motion.span>
+          </h1>
 
-              <p className="text-base sm:text-lg text-slate-300 leading-relaxed max-w-[60ch]">
-                I build full-stack web apps, clean UI systems, and RAG/AI agent pipelines in React, Next.js, TypeScript, and Python. Recently finished a 2-month on-site engineering bootcamp at Think41 in Bengaluru.
-              </p>
-            </div>
-
-            {/* Primary & secondary CTAs */}
-            <div className="flex flex-wrap items-center gap-3 pt-1">
-              <button
-                onClick={onExploreClick}
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-slate-100 hover:bg-white text-slate-950 text-sm font-medium transition-colors cursor-pointer"
-              >
-                <span>View projects</span>
-                <ArrowDownRight className="w-4 h-4" />
-              </button>
-
-              <button
-                onClick={onOpenPdfModal}
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg border border-white/[0.12] hover:border-white/[0.24] text-slate-200 hover:text-white text-sm font-medium transition-colors cursor-pointer"
-              >
-                <FileText className="w-4 h-4 text-slate-400" />
-                <span>Resume</span>
-              </button>
-            </div>
-
-            {/* Direct links row */}
-            <div className="flex flex-wrap items-center gap-x-6 gap-y-2.5 pt-2 text-sm text-slate-400">
-              <a
-                href={RESUME_DATA.personal.github}
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center gap-2 hover:text-slate-100 transition-colors"
-              >
-                <Github className="w-4 h-4" />
-                <span>GitHub</span>
-              </a>
-
-              <a
-                href={RESUME_DATA.personal.linkedin}
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center gap-2 hover:text-slate-100 transition-colors"
-              >
-                <Linkedin className="w-4 h-4" />
-                <span>LinkedIn</span>
-              </a>
-
-              <button
-                onClick={handleCopyEmail}
-                className="inline-flex items-center gap-2 hover:text-slate-100 transition-colors cursor-pointer"
-              >
-                {copiedEmail ? (
-                  <Check className="w-4 h-4 text-emerald-400" />
-                ) : (
-                  <Mail className="w-4 h-4" />
-                )}
-                <span>{copiedEmail ? 'Email copied' : RESUME_DATA.personal.email}</span>
-                {!copiedEmail && <Copy className="w-3.5 h-3.5 text-slate-500" />}
-              </button>
-            </div>
-          </motion.div>
-
-          {/* Right portrait column — clean, static, high-contrast */}
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
+          <motion.p
+            initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
-            className="md:col-span-4 flex justify-start md:justify-end"
+            transition={{ duration: 0.6, delay: 0.48, ease: [0.22, 1, 0.36, 1] }}
+            className="mt-6 text-base sm:text-lg text-[var(--color-text-muted)] max-w-[46ch] leading-relaxed"
           >
-            <div className="w-full max-w-[260px] sm:max-w-[280px] rounded-2xl overflow-hidden border border-white/[0.1] bg-[#11141f]">
-              <div className="aspect-[4/5] w-full overflow-hidden bg-slate-900">
-                <img
-                  src={portrait.url}
-                  onError={(e) => {
-                    (e.currentTarget as HTMLImageElement).src = portrait.fallbackUrl;
-                  }}
-                  alt="Dhanush Gopi Kavala"
-                  referrerPolicy="no-referrer"
-                  className="w-full h-full object-cover object-[center_14%]"
-                />
-              </div>
-              <div className="px-4 py-3 border-t border-white/[0.08] flex items-center justify-between text-xs">
-                <span className="text-slate-300 font-medium">B.Tech CSE ’26</span>
-                <span className="font-mono text-slate-400 tnum">9.04 CGPA</span>
-              </div>
-            </div>
-          </motion.div>
-        </div>
+            Designing clean interfaces and building scalable full-stack &amp; AI systems.
+          </motion.p>
 
-        {/* Quiet typographic summary strip */}
-        <div className="mt-14 pt-8 border-t border-white/[0.08] grid grid-cols-2 sm:grid-cols-4 gap-6">
-          {RESUME_DATA.personal.stats.map((stat) => (
-            <div key={stat.label}>
-              <p className="text-2xl sm:text-3xl font-semibold text-slate-100 tnum tracking-tight">
-                {stat.value}
-              </p>
-              <p className="text-sm text-slate-300 mt-1">{stat.label}</p>
-              <p className="text-xs text-slate-500 mt-0.5">{stat.sub}</p>
-            </div>
-          ))}
+          {/* Primary & secondary CTAs */}
+          <motion.div
+            initial={{ opacity: 0, y: 18 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.58, ease: [0.22, 1, 0.36, 1] }}
+            className="mt-9 flex flex-wrap items-center gap-5"
+          >
+            <button
+              onClick={() => {
+                onExploreClick();
+                smoothScrollTo('#projects-section');
+              }}
+              className="btn-pill-primary inline-flex items-center gap-2.5 px-6 sm:px-7 py-3.5 rounded-full text-sm font-medium cursor-pointer"
+            >
+              <span>View My Work</span>
+              <ArrowUpRight className="w-4 h-4" />
+            </button>
+
+            <button
+              onClick={onOpenPdfModal}
+              className="inline-flex items-center gap-1.5 text-sm font-medium text-[var(--color-text)] border-b border-[var(--color-text)] hover:text-[var(--color-accent)] hover:border-[var(--color-accent)] pb-1 transition-colors cursor-pointer"
+            >
+              <span>Download CV</span>
+              <ArrowDown className="w-4 h-4" />
+            </button>
+          </motion.div>
         </div>
       </div>
+
+      {/* Bottom-right Play / Pause video pill */}
+      <motion.button
+        initial={{ opacity: 0, y: 16 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.55, delay: 0.65, ease: [0.22, 1, 0.36, 1] }}
+        onClick={handleToggleVideo}
+        aria-label={isPlaying ? 'Pause background intro video' : 'Play background intro video with audio'}
+        className="btn-pill-outline absolute bottom-7 right-5 sm:right-8 lg:right-10 z-20 inline-flex items-center gap-2.5 px-5 py-2.5 rounded-full text-[11px] font-semibold tracking-[0.22em] uppercase cursor-pointer"
+      >
+        {isPlaying ? (
+          <Pause className="w-3.5 h-3.5" />
+        ) : (
+          <Play className="w-3.5 h-3.5 fill-current" />
+        )}
+        <span>{isPlaying ? 'PAUSE VIDEO' : 'PLAY VIDEO'}</span>
+      </motion.button>
     </section>
   );
 };

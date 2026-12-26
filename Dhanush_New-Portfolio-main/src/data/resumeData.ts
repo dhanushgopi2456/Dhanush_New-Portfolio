@@ -92,10 +92,10 @@ export const RESUME_DATA = {
     subRole: "React, Next.js, TypeScript, Python & RAG Pipelines",
     email: "gopidhanush615@gmail.com",
     phone: "+91-6281716735",
-    location: "Tadepalligudem, Andhra Pradesh, India",
+    location: "Bengaluru, India (Open to India / Remote)",
     github: "https://github.com/dhanushgopi2456",
     linkedin: "https://www.linkedin.com/in/dhanush-gopi-kavala",
-    portfolio: "https://dhanush-new-portfolio.vercel.app/",
+    portfolio: "https://dhanush-new-portfolio.vercel.app",
     careerObjective:
       "I build full-stack web applications, clean UI systems, and GenAI/RAG pipelines using React, Next.js, TypeScript, and Python.",
     summary:

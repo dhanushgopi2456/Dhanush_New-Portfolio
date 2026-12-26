@@ -1,131 +1,263 @@
-/* hallmark: unslop-pass | shape: editorial-single-column | theme: obsidian-indigo (requested) | critique: stripped neon borders, rainbow gradients, auto-flip cards, particle noise, and buzzword copy; rebuilt around typography, calm spacing, crisp glass surfaces, and real engineering content. */
+/* hallmark: devender-video-editorial | shape: video-hero-editorial | theme: dual-theme obsidian/indigo & cloud-cobalt | critique: preserves all real engineering data with Lenis smooth scroll, GSAP ScrollTrigger choreography, dual-theme tokens, crisp typographic rows, and reduced-motion discipline. */
 @import "tailwindcss";
 
-:root {
-  --bg: #090a0f;
-  --bg-subtle: #0d0f17;
-  --surface: rgba(17, 20, 31, 0.72);
-  --surface-elevated: rgba(22, 26, 40, 0.85);
-  --surface-solid: #11141f;
-  --border: rgba(255, 255, 255, 0.08);
-  --border-strong: rgba(255, 255, 255, 0.14);
-  --text-primary: #f4f6fb;
-  --text-secondary: #a8b0c4;
-  --text-muted: #768098;
-  --accent: #38bdf8;
-  --accent-soft: rgba(56, 189, 248, 0.1);
-  --accent-border: rgba(56, 189, 248, 0.28);
-  --accent-indigo: #818cf8;
-  --accent-indigo-soft: rgba(129, 140, 248, 0.1);
-  --accent-emerald: #34d399;
-  --font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+:root,
+[data-theme="dark"] {
+  --color-bg: #0A0A0C;
+  --color-bg-alt: #131318;
+  --color-text: #F9F8FF;
+  --color-text-muted: #A8A8AE;
+  --color-text-subtle: #6E6E76;
+  --color-accent: #4A83FF;
+  --color-accent-soft: #1B2540;
+  --color-border: #1F2942;
+  --color-scrim-start: rgba(10, 10, 12, 0.9);
+  --color-scrim-mid: rgba(10, 10, 12, 0.62);
+  --color-scrim-end: rgba(10, 10, 12, 0.18);
+  --color-nav-bg: rgba(10, 10, 12, 0.72);
+  --color-nav-surface: rgba(19, 19, 24, 0.88);
+  --color-pill-text: #0A0A0C;
+  --color-pill-bg: #F9F8FF;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+[data-theme="light"] {
+  --color-bg: #F9F8FF;
+  --color-bg-alt: #ffffff;
+  --color-text: #060607;
+  --color-text-muted: #555555;
+  --color-text-subtle: #888888;
+  --color-accent: #0016EC;
+  --color-accent-soft: #D9E6FF;
+  --color-border: #D9E6FF;
+  --color-scrim-start: rgba(249, 248, 255, 0.94);
+  --color-scrim-mid: rgba(249, 248, 255, 0.7);
+  --color-scrim-end: rgba(249, 248, 255, 0.16);
+  --color-nav-bg: rgba(249, 248, 255, 0.78);
+  --color-nav-surface: rgba(255, 255, 255, 0.94);
+  --color-pill-text: #F9F8FF;
+  --color-pill-bg: #060607;
 }
 
 html {
-  background-color: var(--bg);
-  color: var(--text-primary);
-  color-scheme: dark;
-  scroll-behavior: smooth;
-  overflow-x: clip;
+  background-color: var(--color-bg);
+  color: var(--color-text);
   font-family: var(--font-sans);
+  overflow-x: clip;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  transition: background-color 280ms ease-out, color 280ms ease-out;
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
 }
 
 body {
-  background-color: var(--bg);
-  color: var(--text-primary);
+  background-color: var(--color-bg);
+  color: var(--color-text);
   font-family: var(--font-sans);
   overflow-x: clip;
   margin: 0;
   padding: 0;
   min-height: 100vh;
-  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
-  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color 280ms ease-out, color 280ms ease-out;
 }
 
 #root {
-  background-color: transparent;
+  background-color: var(--color-bg);
+  color: var(--color-text);
   min-height: 100vh;
   overflow-x: clip;
 }
 
-/* Subtle obsidian ambient background — calm, zero motion noise */
-.site-backdrop {
-  background-color: var(--bg);
-  background-image:
-    radial-gradient(ellipse 80% 50% at 50% -15%, rgba(99, 102, 241, 0.11), transparent 70%),
-    radial-gradient(ellipse 60% 40% at 85% 20%, rgba(56, 189, 248, 0.06), transparent 65%);
+/* Lenis smooth scroll base rules */
+html.lenis,
+html.lenis body {
+  height: auto;
 }
 
-/* Restrained scrollbar */
-::-webkit-scrollbar {
-  width: 8px;
-}
-::-webkit-scrollbar-track {
-  background: var(--bg);
-}
-::-webkit-scrollbar-thumb {
-  background: #23283a;
-  border-radius: 9999px;
-}
-::-webkit-scrollbar-thumb:hover {
-  background: #363e58;
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
 }
 
-/* Accessible focus ring across all interactive controls */
-:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
 }
 
-/* Clean glassmorphic surface (light blur for crispness + 60fps performance) */
-.glass-surface {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+.lenis.lenis-stopped {
+  overflow: hidden;
 }
 
-.glass-surface-hover {
-  transition: border-color 180ms ease-out, background-color 180ms ease-out;
-}
-.glass-surface-hover:hover {
-  background: var(--surface-elevated);
-  border-color: var(--border-strong);
+/* Typography helpers */
+.display-tight {
+  letter-spacing: -0.055em;
+  line-height: 0.96;
 }
 
-/* Hairline section divider */
-.section-rule {
-  border-top: 1px solid var(--border);
+.display-tighter {
+  letter-spacing: -0.07em;
+  line-height: 0.92;
 }
 
-/* Tabular figures for metrics, dates, counts */
+.eyebrow-meta {
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--color-text-subtle);
+}
+
 .tnum {
   font-variant-numeric: tabular-nums;
 }
 
-/* Preserve compatibility aliases as quiet solid styles so lazy modals never render neon slop */
+/* Accessible focus ring */
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+/* Editorial hero scrim adapting to dark/light theme */
+.hero-scrim {
+  background: linear-gradient(
+    90deg,
+    var(--color-scrim-start) 0%,
+    var(--color-scrim-mid) 44%,
+    var(--color-scrim-end) 80%,
+    transparent 100%
+  );
+}
+
+.hero-scrim-bottom {
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    var(--color-bg) 100%
+  );
+}
+
+/* Editorial .about-inline-services_grid */
+.about-inline-services_grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border-top: 1.5px solid var(--color-border);
+}
+
+.about-inline-services_cell {
+  padding: 1.5rem 1.25rem 1.5rem 0;
+  border-bottom: 1.5px solid var(--color-border);
+}
+
+@media (min-width: 640px) {
+  .about-inline-services_cell:nth-child(odd) {
+    padding-right: 1.75rem;
+    border-right: 1.5px solid var(--color-border);
+  }
+  .about-inline-services_cell:nth-child(even) {
+    padding-left: 1.75rem;
+    padding-right: 0;
+  }
+}
+
+@media (max-width: 639px) {
+  .about-inline-services_grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .about-inline-services_cell {
+    padding: 1.25rem 0;
+  }
+}
+
+/* Editorial .pj-list / .pj-row divider aesthetic */
+.pj-list {
+  border-top: 1.5px solid var(--color-border);
+}
+
+.pj-row {
+  position: relative;
+  border-bottom: 1.5px solid var(--color-border);
+  transition: padding-left 360ms cubic-bezier(0.22, 1, 0.36, 1), background-color 280ms ease-out;
+}
+
+.pj-row-hover:hover {
+  padding-left: 1.4vw;
+}
+
+.pj-row-hover .pj-title {
+  transition: color 280ms ease-out;
+}
+
+.pj-row-hover:hover .pj-title {
+  color: var(--color-accent);
+}
+
+.pj-row-hover .pj-arrow {
+  transition: transform 360ms cubic-bezier(0.22, 1, 0.36, 1), color 280ms ease-out;
+}
+
+.pj-row-hover:hover .pj-arrow {
+  color: var(--color-accent);
+  transform: translate(6px, -6px);
+}
+
+/* Theme-aware primary pill CTA */
+.btn-pill-primary {
+  background-color: var(--color-pill-bg);
+  color: var(--color-pill-text);
+  border: 1.5px solid var(--color-pill-bg);
+  transition: background-color 240ms ease-out, color 240ms ease-out, border-color 240ms ease-out, transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.btn-pill-primary:hover {
+  background-color: var(--color-accent);
+  border-color: var(--color-accent);
+  color: #F9F8FF;
+}
+
+.btn-pill-outline {
+  background-color: var(--color-nav-bg);
+  color: var(--color-text);
+  border: 1.5px solid var(--color-border);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  transition: border-color 240ms ease-out, color 240ms ease-out, background-color 240ms ease-out;
+}
+
+.btn-pill-outline:hover {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
+
+/* Legacy modal aliases mapped cleanly to dual-theme variables */
 .glass-panel,
 .glass-card {
-  background: var(--surface-solid);
-  border: 1px solid var(--border);
-  transition: border-color 180ms ease-out, background-color 180ms ease-out;
+  background: var(--color-bg-alt);
+  border: 1px solid var(--color-border);
+  color: var(--color-text);
 }
 
 .gradient-text,
 .liquid-gradient-text,
 .gradient-text-cyan {
-  color: var(--text-primary);
+  color: var(--color-text);
   background: none;
   -webkit-text-fill-color: currentColor;
 }
 
-.gradient-wave-divider {
-  height: 1px;
-  background: var(--border);
+/* Selection styling */
+::selection {
+  background-color: var(--color-accent);
+  color: #F9F8FF;
 }
 
-/* Disable motion cleanly for users who prefer reduced motion */
+/* Reduced motion support */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -135,13 +267,7 @@ body {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
-}
-
-/* Mobile guardrails */
-@media (max-width: 768px) {
-  .glass-surface {
-    backdrop-filter: none;
-    -webkit-backdrop-filter: none;
-    background: rgba(17, 20, 31, 0.94);
+  .pj-row-hover:hover {
+    padding-left: 0;
   }
 }

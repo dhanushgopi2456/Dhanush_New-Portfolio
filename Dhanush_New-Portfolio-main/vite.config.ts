@@ -9,11 +9,11 @@ export default defineConfig(() => {
     build: {
       rollupOptions: {
         output: {
-          manualChunks: {
-            'three-vendor': ['three'],
-            'motion-vendor': ['motion/react'],
-            'lucide-vendor': ['lucide-react'],
-          },
+    manualChunks: {
+      'three-vendor': ['three'],
+      'motion-vendor': ['motion/react', 'gsap', 'lenis', '@react-spring/web'],
+      'lucide-vendor': ['lucide-react'],
+    },
         },
       },
       chunkSizeWarningLimit: 800,

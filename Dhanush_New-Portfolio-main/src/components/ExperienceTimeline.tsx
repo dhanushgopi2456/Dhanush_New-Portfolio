@@ -1,88 +1,104 @@
-import React from 'react';
-import { motion } from 'motion/react';
-import { MapPin, Calendar } from 'lucide-react';
+import React, { useEffect, useRef } from 'react';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { RESUME_DATA } from '../data/resumeData';
 
+gsap.registerPlugin(ScrollTrigger);
+
 export const ExperienceTimeline: React.FC = () => {
+  const sectionRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReduced || !sectionRef.current) return;
+
+    const ctx = gsap.context(() => {
+      gsap.from('.exp-reveal-row', {
+        y: 28,
+        opacity: 0,
+        duration: 0.65,
+        stagger: 0.12,
+        ease: 'power3.out',
+        clearProps: 'transform,opacity',
+        scrollTrigger: {
+          trigger: sectionRef.current,
+          start: 'top 78%',
+          once: true
+        }
+      });
+    }, sectionRef);
+
+    return () => ctx.revert();
+  }, []);
+
   return (
-    <section id="experience" className="py-20 sm:py-24 section-rule">
-      <div className="max-w-5xl mx-auto px-5 sm:px-6">
-        <div className="max-w-2xl mb-12">
-          <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight text-slate-50">
-            Experience
-          </h2>
-          <p className="mt-2.5 text-sm sm:text-base text-slate-400 leading-relaxed">
-            Internships and leadership roles spanning full-stack web applications, Python APIs, RAG/agent workflows, and student operations.
+    <section
+      id="experience-section"
+      ref={sectionRef}
+      className="py-24 sm:py-32 bg-[var(--color-bg)]"
+    >
+      <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-10">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12 sm:mb-16">
+          <div>
+            <p className="eyebrow-meta mb-3">EXPERIENCE</p>
+            <h2 className="display-tight font-semibold text-[clamp(2.2rem,5vw,4.5rem)] text-[var(--color-text)]">
+              Where I&apos;ve Built
+            </h2>
+          </div>
+          <p className="text-sm text-[var(--color-text-muted)] max-w-sm">
+            Bootcamp engineering, full-stack MERN development, and technical leadership.
           </p>
         </div>
 
-        {/* Crisp vertical editorial timeline */}
-        <div className="relative pl-6 sm:pl-8 border-l border-white/[0.1] space-y-12">
+        {/* Clean editorial row list matching .pj-list / .pj-row */}
+        <div className="pj-list">
           {RESUME_DATA.experience.map((exp, idx) => (
-            <motion.article
+            <article
               key={`${exp.company}-${exp.period}`}
-              initial={{ opacity: 0, y: 14 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.2 }}
-              transition={{
-                duration: 0.35,
-                delay: idx * 0.05,
-                ease: [0.16, 1, 0.3, 1]
-              }}
-              className="relative"
+              className="exp-reveal-row pj-row py-9 sm:py-12 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-start"
             >
-              {/* Timeline marker */}
-              <span
-                aria-hidden="true"
-                className={`absolute -left-[29px] sm:-left-[37px] top-1.5 w-2.5 h-2.5 rounded-full border ${
-                  idx === 0
-                    ? 'bg-sky-400 border-sky-300'
-                    : 'bg-[#090a0f] border-slate-500'
-                }`}
-              />
+              {/* Index & Dates */}
+              <div className="lg:col-span-3 space-y-1.5">
+                <span className="text-xs font-mono text-[var(--color-accent)] tnum block">
+                  {String(idx + 1).padStart(2, '0')}
+                </span>
+                <p className="text-sm font-medium text-[var(--color-text)] tnum">
+                  {exp.period}
+                </p>
+                <p className="text-xs text-[var(--color-text-subtle)]">
+                  {exp.location}
+                </p>
+              </div>
 
-              {/* Header row: Role / Company + Dates / Location */}
-              <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-2 mb-4">
+              {/* Role, Company, Impact Bullets & Stack */}
+              <div className="lg:col-span-9 space-y-4">
                 <div>
-                  <h3 className="text-lg sm:text-xl font-semibold text-slate-50 leading-snug">
+                  <h3 className="text-xl sm:text-3xl font-semibold tracking-[-0.03em] text-[var(--color-text)] leading-tight">
                     {exp.role}
                   </h3>
-                  <p className="text-sm sm:text-base text-sky-400 font-medium mt-0.5">
+                  <p className="mt-1 text-base font-medium text-[var(--color-accent)]">
                     {exp.company}
                   </p>
                 </div>
 
-                <div className="flex flex-wrap sm:flex-col sm:items-end gap-x-4 gap-y-1 text-xs font-mono text-slate-400 shrink-0 tnum">
-                  <span className="inline-flex items-center gap-1.5">
-                    <Calendar className="w-3.5 h-3.5 text-slate-500" />
-                    {exp.period}
-                  </span>
-                  <span className="inline-flex items-center gap-1.5 text-slate-500">
-                    <MapPin className="w-3.5 h-3.5" />
-                    {exp.location}
-                  </span>
+                <ul className="space-y-2.5 text-sm sm:text-[15px] text-[var(--color-text-muted)] leading-relaxed max-w-[70ch] list-disc pl-4">
+                  {exp.bullets.map((bullet, bIdx) => (
+                    <li key={bIdx}>{bullet}</li>
+                  ))}
+                </ul>
+
+                <div className="pt-2 flex flex-wrap gap-2">
+                  {exp.tech.map((item) => (
+                    <span
+                      key={item}
+                      className="px-3 py-1 rounded-full border border-[var(--color-border)] bg-[var(--color-bg-alt)] text-xs text-[var(--color-text-muted)]"
+                    >
+                      {item}
+                    </span>
+                  ))}
                 </div>
               </div>
-
-              {/* Impact bullets */}
-              <ul className="space-y-2.5 text-sm sm:text-[15px] text-slate-300 leading-relaxed max-w-[68ch] list-disc pl-4 marker:text-slate-600">
-                {exp.bullets.map((bullet, bIdx) => (
-                  <li key={bIdx}>{bullet}</li>
-                ))}
-              </ul>
-
-              {/* Subtle grouped stack tags */}
-              <div className="mt-4 flex flex-wrap gap-1.5">
-                {exp.tech.map((item) => (
-                  <span
-                    key={item}
-                    className="px-2.5 py-1 rounded-md bg-white/[0.04] border border-white/[0.08] text-xs font-mono text-slate-300"
-                  >
-                    {item}
-                  </span>
-                ))}
-              </div>
-            </motion.article>
+            </article>
           ))}
         </div>
       </div>

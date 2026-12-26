@@ -1,6 +1,5 @@
 import React, { useState, Suspense } from 'react';
-import { motion } from 'motion/react';
-import { Github, ExternalLink, Play, FileText } from 'lucide-react';
+import { ArrowUpRight, Github, ExternalLink, Play } from 'lucide-react';
 import { RESUME_DATA, Project } from '../data/resumeData';
 
 const ProjectTheaterModal = React.lazy(() =>
@@ -10,168 +9,113 @@ const ProjectTheaterModal = React.lazy(() =>
 export const Projects: React.FC = () => {
   const [activeDemoProject, setActiveDemoProject] = useState<Project | null>(null);
 
-  const primaryProjects = RESUME_DATA.projects.filter((p) => p.featured);
-  const researchProject = RESUME_DATA.projects.find((p) => p.id === 'yolov9');
-
   return (
-    <section id="projects" className="py-20 sm:py-24 section-rule">
-      <div className="max-w-5xl mx-auto px-5 sm:px-6">
-        <div className="max-w-2xl mb-12">
-          <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight text-slate-50">
-            Selected projects
-          </h2>
-          <p className="mt-2.5 text-sm sm:text-base text-slate-400 leading-relaxed">
-            Production web applications and applied AI systems. Every project links directly to its live deployment and source repository.
+    <section
+      id="projects-section"
+      className="py-24 sm:py-32 bg-[var(--color-bg)]"
+    >
+      <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-10">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12 sm:mb-16">
+          <div>
+            <p className="eyebrow-meta mb-3">SELECTED WORK</p>
+            <h2 className="display-tight font-semibold text-[clamp(2.2rem,5vw,4.5rem)] text-[var(--color-text)]">
+              Projects
+            </h2>
+          </div>
+          <p className="text-sm text-[var(--color-text-muted)] max-w-sm">
+            Live full-stack web apps, AI evaluation pipelines, and published computer vision work.
           </p>
         </div>
 
-        {/* Breathing 2-column project grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {primaryProjects.map((proj, idx) => (
-            <motion.article
+        {/* Editorial numbered rows with hover indent + accent shift */}
+        <div className="pj-list">
+          {RESUME_DATA.projects.map((proj, idx) => (
+            <article
               key={proj.id}
-              initial={{ opacity: 0, y: 14 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.15 }}
-              transition={{
-                duration: 0.35,
-                delay: idx * 0.05,
-                ease: [0.16, 1, 0.3, 1]
-              }}
-              className="glass-surface glass-surface-hover rounded-2xl p-6 sm:p-7 flex flex-col justify-between gap-6"
+              className="pj-row pj-row-hover py-8 sm:py-11 grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-8 items-start"
             >
-              <div className="space-y-4">
-                <div className="flex items-center justify-between gap-3 text-xs font-mono text-slate-400 tnum">
-                  <span className="text-sky-400">{proj.category}</span>
-                  <span>{proj.date}</span>
-                </div>
+              {/* Number */}
+              <div className="lg:col-span-1 flex items-center justify-between lg:block">
+                <span className="text-sm font-mono font-medium text-[var(--color-text-subtle)] tnum">
+                  {String(idx + 1).padStart(2, '0')}
+                </span>
+                <span className="lg:hidden text-xs text-[var(--color-text-subtle)] uppercase tracking-[0.18em]">
+                  {proj.category}
+                </span>
+              </div>
 
-                <div>
-                  <h3 className="text-xl font-semibold text-slate-50 leading-snug">
+              {/* Title + concise description + stack */}
+              <div className="lg:col-span-7 space-y-3">
+                <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
+                  <h3 className="pj-title text-2xl sm:text-4xl font-semibold tracking-[-0.04em] text-[var(--color-text)] leading-tight">
                     {proj.title}
                   </h3>
-                  <p className="mt-1 text-sm text-slate-400">
-                    {proj.subtitle}
-                  </p>
+                  <span className="hidden lg:inline text-[11px] uppercase tracking-[0.22em] text-[var(--color-text-subtle)]">
+                    {proj.category}
+                  </span>
                 </div>
 
-                <p className="text-sm text-slate-300 leading-relaxed">
+                <p className="text-sm sm:text-[15px] text-[var(--color-text-muted)] leading-relaxed max-w-[64ch]">
                   {proj.description}
                 </p>
 
-                <ul className="space-y-1.5 text-[13px] text-slate-400 leading-relaxed list-disc pl-4 marker:text-slate-600">
-                  {proj.bulletPoints.map((bp, bIdx) => (
-                    <li key={bIdx}>{bp}</li>
-                  ))}
-                </ul>
-
-                <div className="flex flex-wrap gap-1.5 pt-1">
-                  {proj.techStack.map((tech) => (
-                    <span
-                      key={tech}
-                      className="px-2 py-0.5 rounded-md bg-white/[0.04] border border-white/[0.08] text-xs font-mono text-slate-300"
-                    >
+                <div className="flex flex-wrap items-center gap-x-3 gap-y-1 pt-1 text-xs text-[var(--color-text-subtle)]">
+                  {proj.techStack.map((tech, tIdx) => (
+                    <span key={tech}>
                       {tech}
+                      {tIdx < proj.techStack.length - 1 ? ' /' : ''}
                     </span>
                   ))}
                 </div>
               </div>
 
-              {/* Clean link actions */}
-              <div className="pt-4 border-t border-white/[0.08] flex flex-wrap items-center gap-3">
-                {proj.demoUrl && (
+              {/* Actions + Diagonal Arrow */}
+              <div className="lg:col-span-4 flex flex-wrap lg:flex-col items-start lg:items-end justify-between gap-4 w-full">
+                <a
+                  href={proj.demoUrl || proj.repoUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label={`Open ${proj.title}`}
+                  className="hidden lg:inline-flex items-center justify-center w-12 h-12 rounded-full border border-[var(--color-border)] text-[var(--color-text)]"
+                >
+                  <ArrowUpRight className="pj-arrow w-5 h-5" />
+                </a>
+
+                <div className="flex flex-wrap items-center lg:justify-end gap-3 text-xs sm:text-sm">
+                  {proj.demoUrl && (
+                    <a
+                      href={proj.demoUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="btn-pill-primary inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-medium"
+                    >
+                      <span>{proj.demoLabel || 'Live Demo'}</span>
+                      <ExternalLink className="w-3.5 h-3.5" />
+                    </a>
+                  )}
                   <a
-                    href={proj.demoUrl}
+                    href={proj.repoUrl}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-slate-100 hover:bg-white text-slate-950 text-xs sm:text-sm font-medium transition-colors"
+                    className="btn-pill-outline inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-medium"
                   >
-                    <span>{proj.demoLabel || 'Live demo'}</span>
-                    <ExternalLink className="w-3.5 h-3.5" />
+                    <Github className="w-3.5 h-3.5" />
+                    <span>GitHub</span>
                   </a>
-                )}
-
-                <a
-                  href={proj.repoUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-white/[0.1] hover:border-white/[0.2] text-slate-200 hover:text-white text-xs sm:text-sm font-medium transition-colors"
-                >
-                  <Github className="w-3.5 h-3.5" />
-                  <span>GitHub</span>
-                </a>
-
-                <button
-                  onClick={() => setActiveDemoProject(proj)}
-                  className="inline-flex items-center gap-1.5 ml-auto text-xs font-mono text-slate-400 hover:text-sky-300 transition-colors cursor-pointer"
-                >
-                  <Play className="w-3 h-3" />
-                  <span>Preview</span>
-                </button>
+                  {proj.featured && (
+                    <button
+                      onClick={() => setActiveDemoProject(proj)}
+                      className="inline-flex items-center gap-1 text-xs text-[var(--color-text-subtle)] hover:text-[var(--color-accent)] transition-colors cursor-pointer"
+                    >
+                      <Play className="w-3 h-3" />
+                      <span>Preview</span>
+                    </button>
+                  )}
+                </div>
               </div>
-            </motion.article>
+            </article>
           ))}
         </div>
-
-        {/* Research Paper / YOLOv9 editorial row */}
-        {researchProject && (
-          <motion.article
-            initial={{ opacity: 0, y: 14 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-            className="mt-6 rounded-2xl border border-white/[0.08] bg-[#0e111b] p-6 sm:p-7 flex flex-col md:flex-row md:items-center justify-between gap-6"
-          >
-            <div className="space-y-2.5 max-w-[65ch]">
-              <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-mono text-slate-400 tnum">
-                <span className="inline-flex items-center gap-1.5 text-indigo-300">
-                  <FileText className="w-3.5 h-3.5" />
-                  Published paper · AIDE-2024
-                </span>
-                <span>{researchProject.date}</span>
-              </div>
-              <h3 className="text-lg sm:text-xl font-semibold text-slate-50">
-                {researchProject.title}
-              </h3>
-              <p className="text-sm text-slate-300 leading-relaxed">
-                {researchProject.description}
-              </p>
-              <div className="flex flex-wrap gap-1.5 pt-1">
-                {researchProject.techStack.map((tech) => (
-                  <span
-                    key={tech}
-                    className="px-2 py-0.5 rounded-md bg-white/[0.04] border border-white/[0.08] text-xs font-mono text-slate-300"
-                  >
-                    {tech}
-                  </span>
-                ))}
-              </div>
-            </div>
-
-            <div className="flex flex-wrap md:flex-col gap-2.5 shrink-0">
-              {researchProject.demoUrl && (
-                <a
-                  href={researchProject.demoUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-lg bg-slate-100 hover:bg-white text-slate-950 text-xs sm:text-sm font-medium transition-colors"
-                >
-                  <span>Paper certificate</span>
-                  <ExternalLink className="w-3.5 h-3.5" />
-                </a>
-              )}
-              <a
-                href={researchProject.repoUrl}
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-lg border border-white/[0.1] hover:border-white/[0.2] text-slate-200 hover:text-white text-xs sm:text-sm font-medium transition-colors"
-              >
-                <Github className="w-3.5 h-3.5" />
-                <span>GitHub</span>
-              </a>
-            </div>
-          </motion.article>
-        )}
 
         <Suspense fallback={null}>
           {activeDemoProject && (

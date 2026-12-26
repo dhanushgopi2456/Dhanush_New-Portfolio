@@ -4,46 +4,55 @@ import { RESUME_DATA } from '../data/resumeData';
 
 export const InteractiveSkills: React.FC = () => {
   return (
-    <section id="skills" className="py-20 sm:py-24 section-rule">
-      <div className="max-w-5xl mx-auto px-5 sm:px-6">
-        <div className="max-w-2xl mb-12">
-          <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight text-slate-50">
-            Skills & stack
-          </h2>
-          <p className="mt-2.5 text-sm sm:text-base text-slate-400 leading-relaxed">
-            Technologies and design practices I use to build interfaces, APIs, and applied AI systems.
+    <section
+      id="skills-section"
+      className="py-24 sm:py-32 bg-[var(--color-bg)]"
+    >
+      <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-10">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12 sm:mb-16">
+          <div>
+            <p className="eyebrow-meta mb-3">CAPABILITIES &amp; STACK</p>
+            <h2 className="display-tight font-semibold text-[clamp(2.2rem,5vw,4.5rem)] text-[var(--color-text)]">
+              Skills
+            </h2>
+          </div>
+          <p className="text-sm text-[var(--color-text-muted)] max-w-sm">
+            Engineering, UI design, and applied GenAI technologies used day to day.
           </p>
         </div>
 
-        {/* Clean scannable typographic category rows */}
-        <div className="divide-y divide-white/[0.08] border-y border-white/[0.08]">
+        {/* Clean horizontal typographic rows matching grid lines */}
+        <div className="pj-list">
           {RESUME_DATA.skillGroups.map((group, idx) => (
             <motion.div
               key={group.id}
-              initial={{ opacity: 0, y: 12 }}
+              initial={{ opacity: 0, y: 18 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.2 }}
               transition={{
-                duration: 0.3,
-                delay: idx * 0.04,
-                ease: [0.16, 1, 0.3, 1]
+                duration: 0.45,
+                delay: idx * 0.05,
+                ease: [0.22, 1, 0.36, 1]
               }}
-              className="py-6 sm:py-7 grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-8 items-start"
+              className="pj-row py-7 sm:py-9 grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-8 items-start"
             >
               <div className="md:col-span-4">
-                <h3 className="text-sm sm:text-base font-medium text-slate-100">
+                <span className="text-[11px] font-mono text-[var(--color-accent)] tnum block mb-1.5">
+                  {String(idx + 1).padStart(2, '0')}
+                </span>
+                <h3 className="text-lg sm:text-xl font-semibold tracking-[-0.025em] text-[var(--color-text)]">
                   {group.title}
                 </h3>
-                <p className="mt-1 text-xs sm:text-sm text-slate-500 leading-relaxed">
+                <p className="mt-1.5 text-xs sm:text-sm text-[var(--color-text-subtle)] leading-relaxed max-w-xs">
                   {group.summary}
                 </p>
               </div>
 
-              <div className="md:col-span-8 flex flex-wrap gap-2">
+              <div className="md:col-span-8 flex flex-wrap gap-2 md:pt-5">
                 {group.items.map((skill) => (
                   <span
                     key={skill}
-                    className="px-3 py-1.5 rounded-lg bg-[#11141f] border border-white/[0.08] text-xs sm:text-sm text-slate-200 hover:border-sky-400/35 hover:text-white transition-colors"
+                    className="px-3.5 py-1.5 rounded-full border border-[var(--color-border)] bg-[var(--color-bg-alt)] text-xs sm:text-sm text-[var(--color-text)] hover:border-[var(--color-accent)] hover:text-[var(--color-accent)] transition-colors"
                   >
                     {skill}
                   </span>
